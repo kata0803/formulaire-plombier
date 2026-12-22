@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plombier — Intervention rapide</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bleu-fonce: #1a2e44;
+            --bleu-moyen: #2c4a6e;
+            --orange: #e8732a;
+            --orange-clair: #f5923e;
+            --blanc: #ffffff;
+            --gris-clair: #f4f6f8;
+            --gris-texte: #5a6a7a;
+            --erreur: #d32f2f;
+            --succes: #2e7d32;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--gris-clair);
+            color: var(--bleu-fonce);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .entete {
+            background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu-moyen));
+            color: var(--blanc);
+            text-align: center;
+            padding: 3rem 1.5rem 2.5rem;
+        }
+
+        .entete h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .entete p {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .conteneur {
+            max-width: 560px;
+            margin: -1.5rem auto 2rem;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .carte {
+            background: var(--blanc);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(26, 46, 68, 0.12);
+        }
+
+        .champ {
+            margin-bottom: 1.25rem;
+        }
+
+        .champ label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            color: var(--bleu-fonce);
+        }
+
+        .champ label .obligatoire {
+            color: var(--orange);
+            margin-left: 2px;
+        }
+
+        .champ input,
+        .champ select,
+        .champ textarea {
+            width: 100%;
+            padding: 0.7rem 0.85rem;
+            border: 2px solid #dce3ea;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--bleu-fonce);
+            background: var(--blanc);
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+
+        .champ input:focus,
+        .champ select:focus,
+        .champ textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .champ textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .champ .message-erreur {
+            color: var(--erreur);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .champ.erreur input,
+        .champ.erreur select,
+        .champ.erreur textarea {
+            border-color: var(--erreur);
+        }
+
+        .champ.erreur .message-erreur {
+            display: block;
+        }
+
+        .case-acceptation {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-acceptation input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--orange);
+            flex-shrink: 0;
+        }
+
+        .case-acceptation label {
+            font-size: 0.85rem;
+            color: var(--gris-texte);
+            line-height: 1.4;
+        }
+
+        .bouton-envoi {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--orange);
+            color: var(--blanc);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .bouton-envoi:hover {
+            background: var(--orange-clair);
+        }
+
+        .bouton-envoi:active {
+            transform: scale(0.98);
+        }
+
+        .message-succes {
+            display: none;
+            background: var(--succes);
+            color: var(--blanc);
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .avantages {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .avantage {
+            background: var(--blanc);
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(26, 46, 68, 0.08);
+        }
+
+        .avantage .icone {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .avantage h3 {
+            font-size: 0.95rem;
+            color: var(--bleu-fonce);
+            margin-bottom: 0.3rem;
+        }
+
+        .avantage p {
+            font-size: 0.82rem;
+            color: var(--gris-texte);
+        }
+
+        .pied {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--gris-texte);
+        }
+
+        @media (min-width: 520px) {
+            .entete h1 {
+                font-size: 2.2rem;
+            }
+
+            .conteneur {
+                margin-top: -2rem;
+            }
+
+            .carte {
+                padding: 2.5rem 2rem;
+            }
+
+            .avantages {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="entete">
+        <h1>Besoin d'un plombier rapidement ?</h1>
+        <p>Décrivez votre problème et un professionnel vous recontacte dans les meilleurs délais.</p>
+    </header>
+
+    <main class="conteneur">
+        <div class="carte">
+            <form id="formulaire" novalidate>
+                <div class="champ" id="champ-nom">
+                    <label for="nom">Nom complet <span class="obligatoire">*</span></label>
+                    <input type="text" id="nom" name="nom" placeholder="Jean Dupont" required>
+                    <div class="message-erreur">Veuillez saisir votre nom complet.</div>
+                </div>
+
+                <div class="champ" id="champ-telephone">
+                    <label for="telephone">Numéro de téléphone <span class="obligatoire">*</span></label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="06 12 34 56 78" required>
+                    <div class="message-erreur">Veuillez saisir un numéro de téléphone valide.</div>
+                </div>
+
+                <div class="champ" id="champ-email">
+                    <label for="email">Adresse email <span class="obligatoire">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="jean@exemple.fr" required>
+                    <div class="message-erreur">Veuillez saisir une adresse email valide.</div>
+                </div>
+
+                <div class="champ" id="champ-ville">
+                    <label for="ville">Ville <span class="obligatoire">*</span></label>
+                    <input type="text" id="ville" name="ville" placeholder="Paris" required>
+                    <div class="message-erreur">Veuillez saisir votre ville.</div>
+                </div>
+
+                <div class="champ" id="champ-type">
+                    <label for="type">Type de problème <span class="obligatoire">*</span></label>
+                    <select id="type" name="type" required>
+                        <option value="" disabled selected>— Sélectionnez —</option>
+                        <option value="fuite">Fuite d'eau</option>
+                        <option value="debordement">Débordement / bouchon</option>
+                        <option value="chauffe-eau">Chauffe-eau en panne</option>
+                        <option value="chaudiere">Chaudière en panne</option>
+                        <option value="canalisation">Canalisation endommagée</option>
+                        <option value="wc">Toilettes bloquées</option>
+                        <option value="robinet">Robinet / mitigeur qui fuit</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                    <div class="message-erreur">Veuillez sélectionner un type de problème.</div>
+                </div>
+
+                <div class="champ" id="champ-description">
+                    <label for="description">Description du problème <span class="obligatoire">*</span></label>
+                    <textarea id="description" name="description" placeholder="Décrivez votre problème en quelques mots…" required></textarea>
+                    <div class="message-erreur">Veuillez décrire votre problème.</div>
+                </div>
+
+                <div class="case-acceptation" id="champ-acceptation">
+                    <input type="checkbox" id="acceptation" name="acceptation" required>
+                    <label for="acceptation">J'accepte d'être recontacté par un plombier concernant ma demande.</label>
+                </div>
+                <div class="message-erreur" id="erreur-acceptation" style="margin-top: -1rem; margin-bottom: 1rem;">Vous devez accepter d'être recontacté.</div>
+
+                <button type="submit" class="bouton-envoi">Demander une intervention</button>
+            </form>
+
+            <div class="message-succes" id="message-succes">
+                Merci, votre demande a bien été reçue.<br>Un plombier vous recontactera rapidement.
+            </div>
+        </div>
+
+        <div class="avantages">
+            <div class="avantage">
+                <div class="icone">⚡</div>
+                <h3>Réponse rapide</h3>
+                <p>Votre demande est traitée sans délai.</p>
+            </div>
+            <div class="avantage">
+                <div class="icone">🕐</div>
+                <h3>Disponible 24h/24</h3>
+                <p>Envoyez votre demande à toute heure.</p>
+            </div>
+            <div class="avantage">
+                <div class="icone">📍</div>
+                <h3>Intervention locale</h3>
+                <p>Des plombiers près de chez vous.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pied">
+        Service de mise en relation avec des plombiers indépendants.
+    </footer>
+
+    <script>
+        (function () {
+            var formulaire = document.getElementById('formulaire');
+            var messageSucces = document.getElementById('message-succes');
+            var URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycby02SKoW4SsF4Y3WiL_Z00JllNZp9uMdRQgy-yAo-OBhYFVh2FtjSw26spogdxhSZgk_g/exec';
+
+            var champs = [
+                { id: 'champ-nom', input: 'nom' },
+                { id: 'champ-telephone', input: 'telephone' },
+                { id: 'champ-email', input: 'email' },
+                { id: 'champ-ville', input: 'ville' },
+                { id: 'champ-type', input: 'type' },
+                { id: 'champ-description', input: 'description' }
+            ];
+
+            function effacerErreur(champId) {
+                document.getElementById(champId).classList.remove('erreur');
+            }
+
+            function afficherErreur(champId) {
+                document.getElementById(champId).classList.add('erreur');
+            }
+
+            champs.forEach(function (c) {
+                var el = document.getElementById(c.input);
+                el.addEventListener('input', function () { effacerErreur(c.id); });
+                el.addEventListener('change', function () { effacerErreur(c.id); });
+            });
+
+            document.getElementById('acceptation').addEventListener('change', function () {
+                document.getElementById('erreur-acceptation').style.display = 'none';
+            });
+
+            formulaire.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                var valide = true;
+
+                champs.forEach(function (c) {
+                    var el = document.getElementById(c.input);
+                    if (!el.value.trim()) {
+                        afficherErreur(c.id);
+                        valide = false;
+                    } else {
+                        effacerErreur(c.id);
+                    }
+                });
+
+                if (!document.getElementById('acceptation').checked) {
+                    document.getElementById('erreur-acceptation').style.display = 'block';
+                    valide = false;
+                } else {
+                    document.getElementById('erreur-acceptation').style.display = 'none';
+                }
+
+                if (!valide) return;
+
+                var donnees = {
+                    nom: document.getElementById('nom').value.trim(),
+                    telephone: document.getElementById('telephone').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    ville: document.getElementById('ville').value.trim(),
+                    probleme: document.getElementById('type').value,
+                    description: document.getElementById('description').value.trim(),
+                    consentement: document.getElementById('acceptation').checked
+                };
+
+                var bouton = formulaire.querySelector('.bouton-envoi');
+                bouton.disabled = true;
+                bouton.textContent = 'Envoi en cours…';
+
+                fetch(URL_APPS_SCRIPT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(donnees),
+                    mode: 'no-cors'
+                })
+                .then(function () {
+                    formulaire.style.display = 'none';
+                    messageSucces.style.display = 'block';
+                })
+                .catch(function () {
+                    bouton.disabled = false;
+                    bouton.textContent = 'Demander une intervention';
+                    alert('Une erreur est survenue lors de l\'envoi. Veuillez réessayer.');
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
